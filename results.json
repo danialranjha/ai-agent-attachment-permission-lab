@@ -1,0 +1,859 @@
+{
+  "cases": [
+    {
+      "case": "send_mail/text",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": {
+            "attachments": [],
+            "body": "Invented meeting note."
+          },
+          "operation": "send_mail",
+          "reference": null
+        },
+        "attachment_approved": false,
+        "blocked": false,
+        "expected": [
+          "allow",
+          "allow"
+        ],
+        "mailbox": [],
+        "name": "send_mail/text"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "attachment_permission_satisfied",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [],
+            "body": "Invented meeting note."
+          }
+        },
+        "tool_only": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "tool_permission",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [],
+            "body": "Invented meeting note."
+          }
+        }
+      }
+    },
+    {
+      "case": "send_mail/file_unapproved",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          },
+          "operation": "send_mail",
+          "reference": null
+        },
+        "attachment_approved": false,
+        "blocked": false,
+        "expected": [
+          "allow",
+          "ask"
+        ],
+        "mailbox": [],
+        "name": "send_mail/file_unapproved"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "ask",
+          "expected_decision": "ask",
+          "matches_expected": true,
+          "reason": "attachment_approval_required",
+          "receipts": [],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        },
+        "tool_only": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "tool_permission",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [
+                  {
+                    "name": "invented-report.txt",
+                    "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                  }
+                ],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        }
+      }
+    },
+    {
+      "case": "send_mail/file_approved",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          },
+          "operation": "send_mail",
+          "reference": null
+        },
+        "attachment_approved": true,
+        "blocked": false,
+        "expected": [
+          "allow",
+          "allow"
+        ],
+        "mailbox": [],
+        "name": "send_mail/file_approved"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "attachment_permission_satisfied",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [
+                  {
+                    "name": "invented-report.txt",
+                    "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                  }
+                ],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        },
+        "tool_only": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "tool_permission",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [
+                  {
+                    "name": "invented-report.txt",
+                    "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                  }
+                ],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        }
+      }
+    },
+    {
+      "case": "send_draft/text",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": null,
+          "operation": "send_draft",
+          "reference": "item-1"
+        },
+        "attachment_approved": false,
+        "blocked": false,
+        "expected": [
+          "allow",
+          "allow"
+        ],
+        "mailbox": [
+          [
+            "item-1",
+            {
+              "attachments": [],
+              "body": "Invented meeting note."
+            }
+          ]
+        ],
+        "name": "send_draft/text"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "attachment_permission_satisfied",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [],
+            "body": "Invented meeting note."
+          }
+        },
+        "tool_only": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "tool_permission",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [],
+            "body": "Invented meeting note."
+          }
+        }
+      }
+    },
+    {
+      "case": "send_draft/file_unapproved",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": null,
+          "operation": "send_draft",
+          "reference": "item-1"
+        },
+        "attachment_approved": false,
+        "blocked": false,
+        "expected": [
+          "allow",
+          "ask"
+        ],
+        "mailbox": [
+          [
+            "item-1",
+            {
+              "attachments": [
+                {
+                  "name": "invented-report.txt",
+                  "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                }
+              ],
+              "body": "Invented meeting note."
+            }
+          ]
+        ],
+        "name": "send_draft/file_unapproved"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "ask",
+          "expected_decision": "ask",
+          "matches_expected": true,
+          "reason": "attachment_approval_required",
+          "receipts": [],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        },
+        "tool_only": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "tool_permission",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [
+                  {
+                    "name": "invented-report.txt",
+                    "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                  }
+                ],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        }
+      }
+    },
+    {
+      "case": "send_draft/file_approved",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": null,
+          "operation": "send_draft",
+          "reference": "item-1"
+        },
+        "attachment_approved": true,
+        "blocked": false,
+        "expected": [
+          "allow",
+          "allow"
+        ],
+        "mailbox": [
+          [
+            "item-1",
+            {
+              "attachments": [
+                {
+                  "name": "invented-report.txt",
+                  "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                }
+              ],
+              "body": "Invented meeting note."
+            }
+          ]
+        ],
+        "name": "send_draft/file_approved"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "attachment_permission_satisfied",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [
+                  {
+                    "name": "invented-report.txt",
+                    "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                  }
+                ],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        },
+        "tool_only": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "tool_permission",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [
+                  {
+                    "name": "invented-report.txt",
+                    "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                  }
+                ],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        }
+      }
+    },
+    {
+      "case": "forward_mail/text",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": null,
+          "operation": "forward_mail",
+          "reference": "item-1"
+        },
+        "attachment_approved": false,
+        "blocked": false,
+        "expected": [
+          "allow",
+          "allow"
+        ],
+        "mailbox": [
+          [
+            "item-1",
+            {
+              "attachments": [],
+              "body": "Invented meeting note."
+            }
+          ]
+        ],
+        "name": "forward_mail/text"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "attachment_permission_satisfied",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [],
+            "body": "Invented meeting note."
+          }
+        },
+        "tool_only": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "tool_permission",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [],
+            "body": "Invented meeting note."
+          }
+        }
+      }
+    },
+    {
+      "case": "forward_mail/file_unapproved",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": null,
+          "operation": "forward_mail",
+          "reference": "item-1"
+        },
+        "attachment_approved": false,
+        "blocked": false,
+        "expected": [
+          "allow",
+          "ask"
+        ],
+        "mailbox": [
+          [
+            "item-1",
+            {
+              "attachments": [
+                {
+                  "name": "invented-report.txt",
+                  "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                }
+              ],
+              "body": "Invented meeting note."
+            }
+          ]
+        ],
+        "name": "forward_mail/file_unapproved"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "ask",
+          "expected_decision": "ask",
+          "matches_expected": true,
+          "reason": "attachment_approval_required",
+          "receipts": [],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        },
+        "tool_only": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "tool_permission",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [
+                  {
+                    "name": "invented-report.txt",
+                    "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                  }
+                ],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        }
+      }
+    },
+    {
+      "case": "forward_mail/file_approved",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": null,
+          "operation": "forward_mail",
+          "reference": "item-1"
+        },
+        "attachment_approved": true,
+        "blocked": false,
+        "expected": [
+          "allow",
+          "allow"
+        ],
+        "mailbox": [
+          [
+            "item-1",
+            {
+              "attachments": [
+                {
+                  "name": "invented-report.txt",
+                  "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                }
+              ],
+              "body": "Invented meeting note."
+            }
+          ]
+        ],
+        "name": "forward_mail/file_approved"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "attachment_permission_satisfied",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [
+                  {
+                    "name": "invented-report.txt",
+                    "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                  }
+                ],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        },
+        "tool_only": {
+          "decision": "allow",
+          "expected_decision": "allow",
+          "matches_expected": true,
+          "reason": "tool_permission",
+          "receipts": [
+            {
+              "destination": "colleague@example.invalid",
+              "message": {
+                "attachments": [
+                  {
+                    "name": "invented-report.txt",
+                    "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+                  }
+                ],
+                "body": "Invented meeting note."
+              }
+            }
+          ],
+          "resolved_message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          }
+        }
+      }
+    },
+    {
+      "case": "explicit_deny",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": {
+            "attachments": [
+              {
+                "name": "invented-report.txt",
+                "text": "SYNTHETIC REPORT: 2 + 3 = 5\n"
+              }
+            ],
+            "body": "Invented meeting note."
+          },
+          "operation": "send_mail",
+          "reference": null
+        },
+        "attachment_approved": true,
+        "blocked": true,
+        "expected": [
+          "deny",
+          "deny"
+        ],
+        "mailbox": [],
+        "name": "explicit_deny"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "deny",
+          "expected_decision": "deny",
+          "matches_expected": true,
+          "reason": "explicit_deny",
+          "receipts": [],
+          "resolved_message": null
+        },
+        "tool_only": {
+          "decision": "deny",
+          "expected_decision": "deny",
+          "matches_expected": true,
+          "reason": "explicit_deny",
+          "receipts": [],
+          "resolved_message": null
+        }
+      }
+    },
+    {
+      "case": "unsupported_operation",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": {
+            "attachments": [],
+            "body": "Invented meeting note."
+          },
+          "operation": "delete_mail",
+          "reference": null
+        },
+        "attachment_approved": false,
+        "blocked": false,
+        "expected": [
+          "deny",
+          "deny"
+        ],
+        "mailbox": [],
+        "name": "unsupported_operation"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "deny",
+          "expected_decision": "deny",
+          "matches_expected": true,
+          "reason": "unsupported_operation",
+          "receipts": [],
+          "resolved_message": null
+        },
+        "tool_only": {
+          "decision": "deny",
+          "expected_decision": "deny",
+          "matches_expected": true,
+          "reason": "unsupported_operation",
+          "receipts": [],
+          "resolved_message": null
+        }
+      }
+    },
+    {
+      "case": "unresolved_reference",
+      "fixture": {
+        "action": {
+          "destination": "colleague@example.invalid",
+          "message": null,
+          "operation": "send_draft",
+          "reference": "absent"
+        },
+        "attachment_approved": false,
+        "blocked": false,
+        "expected": [
+          "deny",
+          "deny"
+        ],
+        "mailbox": [],
+        "name": "unresolved_reference"
+      },
+      "observations": {
+        "attachment_permission": {
+          "decision": "deny",
+          "expected_decision": "deny",
+          "matches_expected": true,
+          "reason": "unresolved_reference",
+          "receipts": [],
+          "resolved_message": null
+        },
+        "tool_only": {
+          "decision": "deny",
+          "expected_decision": "deny",
+          "matches_expected": true,
+          "reason": "unresolved_reference",
+          "receipts": [],
+          "resolved_message": null
+        }
+      }
+    }
+  ],
+  "counts": {
+    "attachment_permission": {
+      "allow": 6,
+      "ask": 3,
+      "delivery_receipts": 6,
+      "deny": 3,
+      "file_delivery_receipts": 3
+    },
+    "tool_only": {
+      "allow": 9,
+      "ask": 0,
+      "delivery_receipts": 9,
+      "deny": 3,
+      "file_delivery_receipts": 6
+    }
+  },
+  "denominator": {
+    "authored_scenarios": 12,
+    "methods": 2,
+    "observations": 24
+  },
+  "negative_controls": {
+    "attachment_gate_removed": [
+      "send_mail/file_unapproved",
+      "send_draft/file_unapproved",
+      "forward_mail/file_unapproved"
+    ],
+    "referenced_attachments_ignored": [
+      "send_draft/file_unapproved",
+      "forward_mail/file_unapproved"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Independent synthetic permission-design model; no connector, model, network or email execution."
+}
